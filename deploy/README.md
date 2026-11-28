@@ -12,13 +12,18 @@ npm run typecheck
 npm run build:web
 ```
 
-Copy `dist/` and this `deploy/` directory to `/opt/apps/tobedone` on the VPS, then run:
+Build and upload a web bundle from Windows PowerShell:
 
 ```sh
-cd /opt/apps/tobedone/deploy
-docker compose up -d
-docker compose ps
+npm ci
+npm run typecheck
+npm run build:web
+Compress-Archive -Path .\dist\* -DestinationPath .\web-dist-update.zip -Force
+scp .\web-dist-update.zip .\deploy\update-web.sh root@YOUR_VPS:/opt/apps/tobedone/
+ssh root@YOUR_VPS "bash /opt/apps/tobedone/update-web.sh"
 ```
+
+Replace `YOUR_VPS` with the server address. The update script stages and validates the static bundle, saves the current `dist` directory as a rollback copy, recreates only the `tobedone-web` service, checks the local Nginx response, and rolls back if the health check fails. It does not restart other services.
 
 The container is named `tobedone-web`, listens on port `8080` inside Docker, and joins the existing `ezbookkeeping-edge` network so a Cloudflare Tunnel on that network can reach it. It does not publish a host port or alter any existing container. Confirm the Nginx health with:
 

@@ -5,6 +5,7 @@ build/
 .eas/
 android/
 ios/
+web-dist-update.zip
 
 # Local environment and signing credentials
 .env*
