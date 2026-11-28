@@ -10,6 +10,8 @@ npm run web       # browser
 npm start         # Expo; scan the QR code for iOS or Android
 ```
 
+The app icon, Android adaptive foreground, Apple home screen icon, browser favicon, and PWA icons share one design. Regenerate them on Windows with `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/generate-icons.ps1`, then run `npm run build:web` to refresh the exported favicon.
+
 ### Install it on a phone now
 
 Open [tbd.ratn.fyi](https://tbd.ratn.fyi) on your phone while signed in.

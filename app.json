@@ -9,7 +9,7 @@
     "icon": "./assets/icon.png",
     "splash": { "backgroundColor": "#f7f8f6", "image": "./assets/icon.png", "imageWidth": 128 },
     "ios": { "supportsTablet": true, "bundleIdentifier": "fyi.ratn.tobedone.app", "icon": "./assets/icon.png" },
-    "android": { "package": "fyi.ratn.tobedone.app", "icon": "./assets/icon.png", "adaptiveIcon": { "foregroundImage": "./assets/icon.png", "backgroundColor": "#f7f8f6" } },
-    "web": { "bundler": "metro", "name": "To Be Done", "shortName": "To Be Done", "themeColor": "#f7f8f6", "favicon": "./assets/icon.png" }
+    "android": { "package": "fyi.ratn.tobedone.app", "icon": "./assets/icon.png", "adaptiveIcon": { "foregroundImage": "./assets/adaptive-icon.png", "backgroundColor": "#23372d" } },
+    "web": { "bundler": "metro", "name": "To Be Done", "shortName": "To Be Done", "themeColor": "#f7f8f6", "favicon": "./assets/favicon.png" }
   }
 }
