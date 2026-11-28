@@ -1,0 +1,21 @@
+node_modules/
+.expo/
+dist/
+build/
+.eas/
+android/
+ios/
+
+# Local environment and signing credentials
+.env*
+!.env.example
+*.jks
+*.keystore
+credentials.json
+google-services.json
+GoogleService-Info.plist
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/

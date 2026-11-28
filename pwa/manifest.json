@@ -1,0 +1,16 @@
+{
+  "id": "/",
+  "name": "To Be Done",
+  "short_name": "To Be Done",
+  "description": "A calm place for your to dos and shopping list.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f8f6",
+  "theme_color": "#f7f8f6",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
