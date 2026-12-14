@@ -11,7 +11,8 @@
     "ios": "expo start --ios",
     "typecheck": "tsc --noEmit",
     "build:android": "eas build --platform android --profile preview",
-    "build:ios": "eas build --platform ios --profile production"
+    "build:ios": "eas build --platform ios --profile production",
+    "test": "node --test tests/entries.test.ts"
   },
   "dependencies": {
     "@expo/vector-icons": "^15.0.3",
