@@ -10,6 +10,8 @@ npm run web       # browser
 npm start         # Expo; scan the QR code for iOS or Android
 ```
 
+Run the sync logic tests with `npm test`, and the type check with `npm run typecheck`.
+
 The app icon, Android adaptive foreground, Apple home screen icon, browser favicon, and PWA icons share one design. Regenerate them on Windows with `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/generate-icons.ps1`, then run `npm run build:web` to refresh the exported favicon.
 
 ### Install it on a phone now
@@ -46,7 +48,7 @@ To connect a Supabase project:
 4. Set the desired email confirmation behavior and configure SMTP for production password and confirmation emails. The built-in email service is intended for development and may be rate-limited.
 5. Restart Expo after changing `.env` so the public variables are loaded.
 
-The dashboard reports whether the database query succeeded. Adding, completing, or deleting an entry uses the authenticated user's own row; the local cache is partitioned by user. If the database is unavailable, the app keeps that user's cached list and displays the sync error.
+Every add, complete, and delete is saved on the device first, then queued in a per-user outbox and sent to Supabase in order. If the connection drops, the queue waits and retries with backoff, and retries again when the app returns to the foreground or the browser comes back online. Unsynced changes stay visible and survive reloads, and they are never overwritten by a stale fetch. Deletes can be undone for a few seconds. The status pill shows Synced, Offline, or the number of changes still waiting.
 
 For the web deployment on the Docker VPS, run `npm run build:web`, then follow [deploy/README.md](deploy/README.md). The web build includes an installable home screen manifest and app icons. The web container serves only the static export; authentication and data stay on the configured Supabase project. Its Auth Site URL is `https://tbd.ratn.fyi`, with redirect URLs for the production web origin, `http://localhost:8081`, and `tobedone://auth/callback`. Configure those values on any other Supabase project you use. Production confirmation and password-reset email delivery may require a custom SMTP provider.
 
